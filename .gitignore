@@ -1,0 +1,2 @@
+# Real Kubernetes secrets - never commit
+infra/k8s/secret.yaml
