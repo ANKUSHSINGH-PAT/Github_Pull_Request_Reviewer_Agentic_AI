@@ -1,5 +1,6 @@
 import json
 import operator
+import os
 import re
 from typing import TypedDict, Annotated
 
@@ -7,7 +8,13 @@ from langfuse.openai import OpenAI
 from langgraph.graph import StateGraph, END
 from langgraph.constants import Send
 
-client = OpenAI()
+from models import Settings
+
+_settings = Settings()
+client = OpenAI(
+    api_key=_settings.groq_api_key or os.environ.get("GROQ_API_KEY", ""),
+    base_url="https://api.groq.com/openai/v1",
+)
 
 PROMPTS = {
     "static_analysis": "You are a static analysis tool. Review this git diff for code complexity issues, unused variables, and poor naming. Return only a JSON array. Each item must have keys: file, line, severity (info/warning/error), message.",
@@ -37,7 +44,7 @@ def make_node(agent_name: str, get_prompt):
     def node(state: GraphState) -> dict:
         prompt = get_prompt(state) if callable(get_prompt) else get_prompt
         response = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model="llama-3.3-70b-versatile",
             messages=[
                 {"role": "system", "content": prompt},
                 {"role": "user", "content": state["diff"]},

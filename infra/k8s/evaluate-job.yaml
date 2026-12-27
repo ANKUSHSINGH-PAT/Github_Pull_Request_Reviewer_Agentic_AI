@@ -16,8 +16,8 @@ spec:
                 secretKeyRef:
                   name: app-secrets
                   key: DATABASE_URL
-            - name: OPENAI_API_KEY
+            - name: GROQ_API_KEY
               valueFrom:
                 secretKeyRef:
                   name: app-secrets
-                  key: OPENAI_API_KEY
+                  key: GROQ_API_KEY

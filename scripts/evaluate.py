@@ -3,6 +3,7 @@ import sys
 
 import psycopg2
 from datasets import Dataset
+from langchain_openai import ChatOpenAI
 from ragas import evaluate
 from ragas.metrics import faithfulness, answer_relevancy
 
@@ -41,7 +42,12 @@ def main():
         data["contexts"].append([file or ""])
 
     dataset = Dataset.from_dict(data)
-    results = evaluate(dataset, metrics=[faithfulness, answer_relevancy])
+    llm = ChatOpenAI(
+        model="llama-3.3-70b-versatile",
+        api_key=os.environ["GROQ_API_KEY"],
+        base_url="https://api.groq.com/openai/v1",
+    )
+    results = evaluate(dataset, metrics=[faithfulness, answer_relevancy], llm=llm)
 
     print("Evaluation results:")
     print(results)

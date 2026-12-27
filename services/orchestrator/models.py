@@ -58,7 +58,7 @@ class Settings(BaseSettings):
     redis_url: str = "redis://redis:6379/0"
     github_app_id: str = ""
     github_app_private_key: str = ""
-    openai_api_key: str = ""
+    groq_api_key: str = ""
     langfuse_public_key: str = ""
     langfuse_secret_key: str = ""
     langfuse_host: str = "http://langfuse:3000"
