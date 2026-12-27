@@ -1,2 +1,15 @@
 # Real Kubernetes secrets - never commit
 infra/k8s/secret.yaml
+
+# Terraform state & local provider/module cache - never commit
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+
+# Python cache & virtualenvs
+__pycache__/
+*.pyc
+.venv/
+
+# Local environment files
+.env
